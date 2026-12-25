@@ -1,0 +1,418 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,xcolor,booktabs}
+\usepackage[T1]{fontenc}
+\pdfsuppressptexinfo=15
+\pdfinfo{/Title (Sharp false-alarm gains for a periodic Hann window) /Author (dIHlHIb)}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{sea}{HTML}{046564}
+\definecolor{soft}{HTML}{456073}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newcommand{\heading}[1]{\par\medskip{\color{ink}\large\bfseries #1\par}\nobreak}
+\newcommand{\lead}[1]{{\color{sea}\bfseries #1}\enspace}
+\newcommand{\running}[1]{{\color{sea}\small\bfseries #1}\par
+  \vspace{-6pt}{\color{sea}\rule{\textwidth}{.9pt}}\par}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\starv}{\lambda_{\text{*}}}
+\newcommand{\diff}{\mathrm{d}}
+\newcommand{\pow}{\times}
+\makeatletter
+\def\@oddfoot{\color{soft}\small Shared receiver spectra\hfill dIHlHIb\qquad\thepage}
+\let\@evenfoot\@oddfoot
+\makeatother
+\renewcommand{\baselinestretch}{1.10}
+\begin{document}
+\running{CA-CFAR \quad / \quad SHARED RECEIVER SPECTRUM}
+{\color{ink}\fontsize{18}{22}\selectfont\bfseries
+Sharp false-alarm gains for a periodic Hann window\par}
+GitHub user dIHlHIb \hfill Research note \enspace / \enspace December 2026
+
+\lead{Abstract.} We bound the false-alarm probability in one frequency bin
+for four receivers with a shared population covariance $R$ satisfying
+$(\tr R)^2/\tr(R^2)\ge 3$. For independent, identically distributed zero-mean
+proper complex Gaussian samples with the periodic Hann window and 32 reference bins
+specified below, the smallest safe gains on a $10^{-8}$ grid are 5.75333025 for
+$10^{-4}$ and 8.64674472 for $10^{-6}$. We identify the worst spectrum near each cutoff.
+
+\lead{Prior work.} Earlier results evaluate correlated mean-level CFAR [1]
+and Gaussian quadratic-form ratios [2] for specified covariances.
+Bakirov [3] studies extrema under equal means and varies pairs of weights
+by transform differentiation. The trace bound [4] suggests a candidate.
+Here the same weights change both the test power and the random threshold.
+
+\heading{1\quad Model and result}
+Under the null, take $N\ge39$ independent, identically distributed
+zero-mean proper complex Gaussian four-vectors. Their common population
+covariance $R$ is positive semidefinite. Normalize its positive trace
+to four. A common power scale cancels in the ratio. Require
+\[
+       \frac{(\tr R)^2}{\tr(R^2)}\ge 3,
+       \qquad\text{equivalently}\qquad \tr(R^2)\le 16/3 .
+\]
+Apply $w_n=(1-\cos(2\pi n/N))/2$ for $0\le n<N$ and take the $N$-point
+DFT along time. At each bin sum the four squared magnitudes. For a
+fixed test bin let $X$ be its power and $Z$ the arithmetic mean of
+the powers at the 32 offsets $\pm3,\ldots,\pm18$ modulo $N$.
+The cell-averaging constant false alarm rate (CA-CFAR) rule flags
+$X>tZ$. Write $p_t(R)=\Pr(X>tZ)$.
+
+\lead{Theorem.} For $5.75\le t\le5.76$ and for $8.64\le t\le8.65$,
+the maximum of $p_t(R)$ occurs precisely at the spectrum
+$\starv=(2,2/3,2/3,2/3)$ up to order. The smallest real gain that
+keeps $p_t(R)\le\alpha$ for every admissible $R$ lies strictly
+between the two endpoints below.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Per-cell limit & Failing endpoint & Safe endpoint & Grid step \\
+\midrule
+$10^{-4}$ & 5.75333024 & \textbf{5.75333025} & $10^{-8}$ \\
+$10^{-6}$ & 8.64674471 & \textbf{8.64674472} & $10^{-8}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{When this helps.} Equal population variances and pairwise
+correlation magnitudes at most $1/3$ suffice. After normalization
+the constraint follows from
+$\tr(R^2)=4+2\sum_{i<j}R_{ij}R_{ji}\le4+12/9$.
+For the all-ones column $v$, the matrix
+$R=(2I+vv^{\text{*}})/3$ acts by $2$ along $v$ and by $2/3$ on
+its orthogonal complement. It has unit diagonal and every off-diagonal
+entry $1/3$, so even this specification admits the worst case. The upper endpoints
+are the smallest safe gains on the displayed grid.
+
+\lead{Scope.} The bound is per tested cell and depends on the null
+model. There is no claim about field performance or target detection.
+\newpage
+\running{REDUCTION \quad / \quad THE TWO EFFECTS OF A SPECTRAL CHANGE}
+\heading{2\quad Independent exponentials}
+Scale the DFT by the reciprocal square root of the taper energy.
+The bin covariance at lag $k$ is $R$ times the $k$th discrete Fourier
+coefficient of $w^2$ divided by its constant coefficient. Indeed,
+different input times have zero cross-covariance. The Fourier coefficients
+of $4w$ at $0,\pm1$ are $2,-1,-1$. Their convolution gives
+$6,-4,1$ at distances $0,1,2$ and zero elsewhere. Cross-strip
+separations range from 6 to 36, so their circular distances are at
+least three. The test is likewise uncorrelated with both strips.
+Joint proper Gaussianity gives independence of these three blocks.
+
+Let $J$ be the $16\pow16$ matrix with entries $6,-4,1$ at distances
+$0,1,2$ from the diagonal, zero elsewhere. The covariance between
+bins $k,l$ of one strip is $J_{kl}R/6$. Unitary diagonalization
+in the bin and receiver coordinates preserves total power.
+Writing $\lambda_i$ for the eigenvalues of $R$ and $h_j$ for
+two copies of the eigenvalues of $J/192$ (since $6\pow32=192$), we get
+\[
+ X=\sum_i\lambda_i E_i,\qquad Z=\sum_{i,j}\lambda_i h_j F_{ij},
+ \qquad T=tZ .
+\]
+Here $E_i,F_{ij}$ are independent exponentials of mean one, from
+squared standard complex Gaussian magnitudes. Drop zero terms. The
+weights $h_j$ are nonnegative, sum to one and satisfy
+\[
+ s_m=\sum_j h_j^m=\frac{2\tr(J^m)}{192^m},\qquad
+ s_2=\frac{271}{4608},\qquad s_3=\frac{581}{147456}.
+\]
+If $M=\max_i\lambda_i$, Cauchy's inequality gives
+$M^2+(4-M)^2/3\le16/3$, hence $M\le2$. Equality forces all three
+other entries to equal $2/3$ [4]. A zero forces the three remaining
+entries to equal $4/3$.
+
+\lead{Why an eigenvalue bound is insufficient.} In these independent coordinates
+the test and training forms occupy disjoint blocks. Replace $X/Z>t$
+by $X/(X+Z)>t/(1+t)$. For full-rank receivers the generalized eigenvalues
+on the active coordinates are always zeros and ones. They cannot determine
+this probability. The ordinary eigenvalues of the difference form $X-tZ$
+do determine it, but the receiver weights move both signs at once.
+
+\lead{Why majorization does not settle the comparison.}
+The positive squared coefficients of the difference for $\starv$
+and $(4/3,4/3,4/3,0)$ have first partial sums $4$ and $16/9$, but
+third partial sums $44/9$ and $16/3$. This crossing prevents the
+signed comparison of [5]. Ordinary majorization [6] also fails since
+the traces and squared sums agree. The equal-means relaxation [3]
+allows rank one, which fails both limits in Section 8.
+
+\heading{3\quad Differentiating a shared group}
+Vary $m=2$ or 3 entries, fixing their lower elementary symmetric
+functions, and use their product $e_m$ as parameter. Work on a
+segment where the varied roots are distinct and all four weights
+are positive. Let $U$ be $X$ with independent copies of the selected
+terms added. For each $j$, form $T_j$ by adding to $T$ copies of the
+selected terms in group $j$ only. Write $f_Y^{(k)}$ for density
+derivatives. Then
+\[
+ \frac{\diff p_t}{\diff e_m}
+ =\E f_U^{(m-1)}(T)
+   +(-1)^m\sum_j(t h_j)^m \E f_X^{(m-1)}(T_j).                 \tag{1}
+\]
+In the Laplace transform at $s$ the selected test factor is
+$1/(1+e_1s+\ldots+e_ms^m)$. Differentiation duplicates it and
+multiplies by $-s^m$. Thus the test density varies by $-f_U^{(m)}$.
+Integrating the tail gives the first term. For the threshold, apply
+the product rule with $s$ replaced by $t h_j s$ in each group.
+Integrate $-(t h_j)^m f_{T_j}^{(m)}$ against the test survival,
+transferring all $m$ derivatives by parts. The survival derivative
+is $-f_X$, giving (1). Augmented densities vanish through order $m-1$
+at zero. Locally the positive scales stay in a compact positive
+interval, so polynomial times exponential bounds justify the operations.
+\newpage
+\running{PROOF \quad / \quad DERIVATIVES AT A RANDOM THRESHOLD}
+\heading{4\quad Averaging the density derivatives}
+A sum of $r+1$ independent exponentials of positive scales at most $M$
+has density given by a positive integral of
+$g_r(y)=y^r\exp(-uy)$ with $u\ge1/M$. In the convolution integral
+write the durations as $y$ times simplex coordinates. The Jacobian is
+$y^r$ and $u$ is a convex combination of inverse scales. For fixed
+scales the simplex is compact, so we may differentiate under the
+integral. Here $3\le r\le6$ for $X$ and its augmentations.
+
+\lead{Exponential tilt.} Fix $z\ge0$, put $Y=T+z$, and weight its
+law by $\exp(-uY)$, normalized to mass one. Under this law $x=uY$
+is $uz$ plus independent exponentials. Each original term of scale
+$a=\lambda_i h_j$ in $Z$ contributes mean $uta/(1+uta)$ to $x$.
+Since $\sum a=4$ and $\sum a^2\le(16/3)s_2$, Jensen's inequality
+for the convex function $1/(1+uta)$ of $a$ with weights $a/4$ yields
+\[
+ \mu=\E_{\rm tilt}x\ge\sum_a \frac{uta}{1+uta}
+       \ge\eta(t,u)=\frac{4ut}{1+(4/3)ut s_2}.               \tag{2}
+\]
+For a tilted exponential of mean $m$ the centered moment generating
+function is $\exp(-mv)/(1-mv)$. Its logarithm is
+$\sum_{k\ge2}(mv)^k/k$ near $v=0$. Independence adds these series,
+and centering removes the constant shift.
+Exponentiating preserves nonnegative coefficients. Thus all centered
+moments are nonnegative. A polynomial with nonnegative Taylor coefficients
+at $0<c\le\mu$ has nonnegative tilted expectation, by first translating
+to $\mu$. This also holds after multiplication by any nonnegative
+integer power of $x$.
+
+\lead{Three polynomials.} Write
+$(-1)^k g_r^{(k)}(Y)=Y^{r-k}\exp(-uY)P_{r,k}(x)$.
+By direct differentiation
+\[
+\begin{aligned}
+ P_{r,1}(x)&=x-r,\\
+ P_{r,2}(x)&=x^2-2rx+r(r-1),\\
+ P_{r,3}(x)&=x^3-3rx^2+3r(r-1)x-r(r-1)(r-2).
+\end{aligned}
+\]
+Use the row containing $t$ and put $d_0=0$.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$\ell$ & $H$ & $d_1$ & $d_2$ & $d_3$ & $Q$ from (4) \\
+\midrule
+5.75 & 5.76 & $1/3$ & $0$ & $-1$ & $5229/6250$\\
+8.64 & 8.65 & $3/5$ & $1/3$ & $0$ & $3008253577/3317760000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $r=3,4,5,6$, the coefficients at $c=\eta(\ell,1/2)$ of $P_{r,1}$
+and $P_{r,2}$ are positive, and those of
+$P_{r,3}-d_{r-3}xP_{r,2}$ are nonnegative. Also $P_{6,3}$ has
+nonnegative coefficients at $\eta(\ell,2/3)$. These are finite rational
+checks. For any cubic $A+Bx+Cx^2+Dx^3$ test its value at $c$,
+$B+2Cc+3Dc^2$, $C+3Dc$ and $D$. The supplied program checks each
+coefficient by the product rule.
+
+Since (2) increases with $ut$, removing the tilt gives
+\[
+ \E g_r^{(1)}(Y)<0,\quad \E g_r^{(2)}(Y)>0,\quad
+ \E g_r^{(3)}(Y)\le-d_{r-3}u\,\E g_r^{(2)}(Y).               \tag{3}
+\]
+Indeed, $-g_r^{(3)}(Y)-d_{r-3}u g_r^{(2)}(Y)$ is the tested cubic
+times $Y^{r-3}\exp(-uY)$. The nonnegative power survives the tilt
+as $(x/u)^{r-3}$.
+For $r=6$ and $u\ge2/3$ we may also use zero in place of $d_3$.
+\newpage
+\running{PROOF \quad / \quad MAXIMIZATION WITH SHARED WEIGHTS}
+\heading{5\quad Why the test contribution dominates}
+For $m=2$ both contributions in (1) are negative by (3), conditioning
+on the extra terms in $T_j$. If the squared sum is slack, all weights
+are positive. Transfer a small mass from a smallest entry to a
+largest one. This reduces their product and strictly increases the tail.
+An initial tie is harmless by continuity. Indeed use the same underlying
+exponentials for all spectra. Equality in the threshold event has
+probability zero, so bounded convergence gives continuity even at zero
+weights. A maximum exists by compactness and must saturate the bound.
+
+\lead{A feasible three-weight change.} Order the weights
+$a\le b\le c\le M$. Suppose $a<c$. Then $a<1$ and
+$c\ge(4-M)/3>2/3$, as $M=2$ would force $a=b=c$.
+Subtract a small $\epsilon>0$ from $(v-a)(v-c)(v-M)$.
+The cubic was positive at the midpoint of $(a,c)$, so there are now two
+distinct roots inside that interval and one above $M$. Their sum and
+pairwise product sum are unchanged, preserving the squared sum
+$e_1^2-2e_2$ of the three roots.
+Their product increases by $\epsilon$. Leave $b$ fixed.
+
+For all sufficiently small positive $\epsilon$, denote the new roots in
+decreasing order by $y_1,y_2,y_3$. By continuity, $y_1$ is the new
+maximum, $y_2>2/3$ and $0<y_3<1$. This construction includes the
+cases $a=0$ and $c=M$. We only differentiate at positive $\epsilon$.
+
+\lead{Comparison along this change.} At the current spectrum set
+$W_0=X$. For $i=1,2,3$ append an independent exponential of scale
+$y_i$ to $W_{i-1}$ to form $W_i$, so $W_3=U$. Define
+$D_i=\E f_{W_i}^{(2)}(T)>0$. For a density $f$ convolved with an exponential of mean $y_i$,
+the resulting density $g$ satisfies $g^{(1)}=(f-g)/y_i$ by the
+product rule applied to the exponential kernel and the upper integration
+limit. Thus $f_{W_{i-1}}=f_{W_i}+y_i f_{W_i}^{(1)}$, giving
+\[
+             D_{i-1}=D_i+y_i\E f_{W_i}^{(3)}(T).
+\]
+Apply (3) to each component of the density integral before averaging.
+At the first step $y_1u\ge1$ because the appended scale is the maximum.
+At the second $y_2u\ge1/3$. At the third $d_3\le0$, so we need an
+upper bound instead. If $u\le2/3$, then $y_3u\le2/3$.
+For larger $u$, (3) gives a nonpositive third derivative in expectation.
+Consequently
+\[
+ D_0\le(1-d_1)(1-d_2/3)(1-2d_3/3)D_3 .
+\]
+For $r=3$ the last sign in (3) says that
+$\E f_X^{(2)}(T+z)$ is nonincreasing in $z\ge0$.
+Conditioning on each independent extra shift therefore bounds
+$\E f_X^{(2)}(T_j)$ by $D_0$. In (1) with $m=3$ the term subtracted
+is at most $t^3s_3D_0\le QD_3$, where
+\[
+        Q=H^3s_3(1-d_1)(1-d_2/3)(1-2d_3/3)<1 .             \tag{4}
+\]
+Thus the derivative is at least $(1-Q)D_3>0$. Strict increase on the
+open segment and continuity at its start exclude a maximum with $a<c$.
+We must have $a=b=c$, so the two moment equalities give $\starv$.
+This proves the spectral assertion.
+\newpage
+\running{INVERSION \quad / \quad WHAT THE NUMBERS GUARANTEE}
+\heading{6\quad Exact probabilities at the extremum}
+Scale both sides together to use $v=(3,1,1,1)$.
+First take $k$ distinct positive test scales $v_i$. Partial fractions of
+$\prod_i(1+sv_i)^{-1}$ give test survival at $y$ equal to
+$\sum_i v_i^{k-1}\exp(-y/v_i)/P^{(1)}(v_i)$, where
+$P(x)=\prod_i(x-v_i)$. Indeed each coefficient follows by cancelling
+$1+sv_i$ and substituting $s=-1/v_i$.
+Averaging at $y=tZ$, the desired probability is therefore the
+coefficient of $x^{k-1}$ in the polynomial of degree below $k$
+interpolating $A(x)=x^{k-1}\E\exp(-tZ/x)$ at the nodes $v_i$,
+by the Lagrange formula.
+
+For $t=p/q\ge0$ with $q>0$, put $B=192q$ and $m=32k$. Multiplying the exponential
+transforms for the two strips gives
+\[
+        A(x)=\frac{B^m x^{m+k-1}}
+        {\prod_i \det(BxI+pv_iJ)^2}.
+\]
+Compute this fraction modulo $P$. The denominator is positive at
+each node, hence invertible modulo $P$ even for repeated nodes.
+The linear system for the remainder stays nonsingular and depends
+continuously on the scales, so the formula extends to repeated scales by continuity.
+To build the system, write $A=N_0/D_0$. Its $k$ columns are the
+coefficient vectors of $x^iD_0$ modulo $P$ for $0\le i<k$.
+The right side is $N_0$ modulo $P$. Replacing the last column by this
+vector and taking the ratio of determinants gives the desired coefficient.
+For unequal spectra in Section 8, keep $P$ and $k$ from the test. Use the positive
+training weights in the determinant product and set $m$ to 32 times their count.
+The program expands the strip determinant by signed partial permutations. At the grid endpoints of Section 1, the exact residuals have the signs below. Values are rounded for display.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Limit $\alpha$ & $p_t-\alpha$ at left endpoint & $p_t-\alpha$ at right endpoint\\
+\midrule
+$10^{-4}$ & $+2.530\pow10^{-13}$ & $-1.402\pow10^{-12}$\\
+$10^{-6}$ & $+4.695\pow10^{-15}$ & $-1.063\pow10^{-14}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The independent variables $X$ and $Z$ have positive densities on the positive half-line.
+Thus the extremal spectrum's tail decreases strictly and continuously,
+giving one root per bracket. At each root Section 5 bounds every
+competitor. Monotonicity keeps larger gains safe. The same realizable
+spectrum violates the target at every smaller gain.
+
+\heading{7\quad Limits}
+Section 8 gives explicit failures when the covariance restriction is
+weakened or the spectra can differ. For each of the first two examples, mixing in a sufficiently small positive weight of the identity gives a positive definite covariance. Continuity preserves the strict violation.
+
+Estimation error, a different taper, padding, leakage, nonstationarity,
+dependence between test and training, and implementation rounding
+require separate analysis. No independence across decisions is assumed.
+The bound does not control the chance of at least one alarm in a scan
+at the same level.
+
+\lead{Review.} Proofs, programs and text were produced with heavy use
+of AI systems. Two independent AI reviews re-derived the proof and checked
+the gains with separate exact programs. No human expert or journal
+has reviewed this work.
+\newpage
+\running{CONTEXT \quad / \quad APPLICATION AND SOURCES}
+\heading{8\quad What is needed to use the gains}
+For the model in Section 1, multiply the mean of the reference powers
+by the safe endpoint for the desired limit. Compare with the summed
+test power in the same linear units. Only a specification of the
+normalized covariance class is needed. The absolute noise power
+cancels. A sample estimate of the effective count does not certify
+the required population inequality.
+
+\lead{Sensitivity to the hypotheses.} The following are single
+examples, with values rounded from rational calculations. They show
+why relaxing the specification can change the answer. The second
+row obeys the largest-eigenvalue cap. In the third, each spectrum
+separately satisfies the original two moment conditions.
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Test spectrum & Training spectrum & $t=5.75333025$ & $t=8.64674472$\\
+\midrule
+$(4,0,0,0)$ & same & 0.00692505 & 0.000879590\\
+$(2,1,1,0)$ & same & 0.000135271 & 0.00000156049\\
+$\starv$ & $(4/3,4/3,4/3,0)$ & 0.000103320 & 0.00000109287\\
+\bottomrule
+\end{tabular}
+\end{center}
+A unitary four-point Fourier eigenbasis realizes unit diagonal for
+each listed spectrum since each entry has squared magnitude $1/4$.
+The third row changes the model at the bin level while preserving
+test independence and the strip weights. There is also no assertion
+for arbitrary gains. At $t=1$ in the shared model the three equal
+active weights give about 0.42959 against 0.41806 for $\starv$.
+
+\heading{Sources and scope of the contribution}
+The contribution is the joint comparison in Sections 3--5, including
+the explicit control of the opposing term in (1). We found no earlier
+result giving this constrained optimum. Priority remains provisional.
+Neither the fixed-covariance calculation nor the equality case for
+the largest eigenvalue is claimed as new.
+
+\small
+[1] T. Laroussi and M. Barkat (2008). An Efficient Closed Form Approach to the Evaluation of the Probability of False Alarm of the ML-CFAR Detector in a Pulse-to-Pulse Correlated Clutter. In Signal Processing for Image Enhancement and
+Multimedia Processing, pp. 27--36. DOI 10.1007/978-0-387-72500-0\_3.
+
+[2] T. Y. Al-Naffouri and B. Hassibi (2009). On the distribution of
+indefinite quadratic forms in Gaussian random variables. IEEE ISIT.
+DOI 10.1109/ISIT.2009.5205261.
+
+[3] N. K. Bakirov (1995). The extrema of the distribution function
+for the ratio of quadratic forms in Gaussian variables. Theory of
+Probability and Its Applications 40, 542--546. DOI 10.1137/1140058.
+
+[4] H. Wolkowicz and G. P. H. Styan (1980). Bounds for eigenvalues
+using traces. Linear Algebra and its Applications 29, 471--506,
+Theorem 2.1.
+
+[5] E. Hallman (2024). Extremal bounds for Gaussian trace estimation.
+arXiv 2411.15454, Def.\ 5 and Thm.\ 4.
+
+[6] F. Roosta-Khorasani and G. J. Székely (2015). Schur properties of
+convolutions of gamma random variables. Metrika 78, 997--1014.
+arXiv 1601.04731.
+\end{document}

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the research note when using these results."
+type: software
+title: "Shared-spectrum CA-CFAR bound and exact checks"
+authors:
+  - name: "dIHlHIb"
+version: "1.0.0"
+abstract: "Per-cell gains for four receivers under the periodic Hann Gaussian model with shared population receiver covariance R satisfying (tr R)² / tr(R²) ≥ 3."
+license:
+  - MIT
+  - CC-BY-4.0
+preferred-citation:
+  type: unpublished
+  title: "Sharp false-alarm gains for a periodic Hann window"
+  authors:
+    - name: "dIHlHIb"
+  year: 2026
+  license: CC-BY-4.0
