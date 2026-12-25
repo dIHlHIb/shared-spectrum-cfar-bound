@@ -45,6 +45,10 @@ The program constructs the strip covariance from the taper, checks all shifted p
 
 To rebuild the PDF separately, run `pdflatex -interaction=nonstopmode -no-shell-escape paper.tex` twice in a scratch copy. The paper uses Latin Modern with T1 encoding.
 
+## Lean checks
+
+Run `sh check.sh` with Lean 4.19.0 and Std. The theorem is **not** proved in Lean. The reduction to the interpolation formula and the continuous spectral optimum remain analytic. The kernel verifies the strip moments, the Taylor coefficient signs and comparison factors in Sections 4–5, and the strict signs of the extremal interpolation formula at all four ticks. The minimum-grid conclusions assume monotonicity and identification of safety with that formula at the two endpoints of each bracket. [Coverage and theorem names](STATUS.md).
+
 ## Limits
 
 A sample estimate by itself cannot guarantee the population inequality. Without any covariance restriction the all-ones covariance (`rank_one`) gives about 0.006925 and 0.000880 false alarms per tested cell at these gains. Even a largest eigenvalue at most two after normalization allows (2, 1, 1, 0) (`cap_only`), which fails both limits. The `unshared` check keeps the maximizing test spectrum and switches only the training receiver spectrum to (4/3, 4/3, 4/3, 0). That also breaks both limits.
