@@ -47,7 +47,11 @@ To rebuild the PDF separately, run `pdflatex -interaction=nonstopmode -no-shell-
 
 ## Lean checks
 
-Run `sh check.sh` with Lean 4.19.0 and Std. The theorem is **not** proved in Lean. The reduction to the interpolation formula and the continuous spectral optimum remain analytic. The kernel verifies the strip moments, the Taylor coefficient signs and comparison factors in Sections 4–5, and the strict signs of the extremal interpolation formula at all four ticks. The minimum-grid conclusions assume monotonicity and identification of safety with that formula at the two endpoints of each bracket. [Coverage and theorem names](STATUS.md).
+The theorem on the worst covariance spectrum and the safe gains is **not** proved in Lean. The Gaussian reduction, the spectral optimum over real covariances, monotonicity in the gain and the identification of the false-alarm probability with the interpolation formula remain analytic. Run `sh check.sh` with Lean 4.19.0 and Std.
+
+The kernel verifies the strip moments, and the Taylor coefficient signs and comparison factors in Sections 4–5. For Section 6 it proves the cleared simple-fraction identity, and that the sum of survival weights times supplied transform values is the leading interpolation coefficient. It constructs the interpolating polynomial, up to a positive common denominator, at any nonempty list of distinct integer nodes where the denominator is positive.
+
+For the scaled extremal spectrum (3, 1, 1, 1) it proves that polynomial congruence modulo (X−1)³(X−3) is equivalent to the four equations used in the computation. It proves the strict signs of the cubic coefficient at all four ticks. The minimum-grid conclusions assume monotonicity and identification of safety with that coefficient at the two endpoints of each bracket. [Coverage and theorem names](STATUS.md).
 
 ## Limits
 
