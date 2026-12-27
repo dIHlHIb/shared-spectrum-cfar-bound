@@ -47,7 +47,9 @@ To rebuild the PDF separately, run `pdflatex -interaction=nonstopmode -no-shell-
 
 ## Lean checks
 
-The theorem on the worst covariance spectrum and the safe gains is **not** proved in Lean. The Gaussian reduction, the spectral optimum over real covariances, monotonicity in the gain and the identification of the false-alarm probability with the interpolation formula remain analytic. Run `sh check.sh` with Lean 4.19.0 and Std.
+The theorem on the worst covariance spectrum and the safe gains is **not** proved in Lean. The Gaussian reduction, the spectral optimum over real covariances, monotonicity in the gain and the identification of the false-alarm probability with the interpolation formula remain analytic. Run `sh check.sh` with Lean 4.19.0 on PATH, or set `LEAN` to the executable. Only the Lean distribution is needed. The [Lean guide](lean/README.md) explains the statements, examples and build.
+
+Lean proves the real spectral geometry in Section 5. For any positive tolerance, every admissible spectrum except (2, 2/3, 2/3, 2/3) up to order permits one of the two specified changes within that tolerance. A two-weight transfer reduces the pair product. A three-weight change increases the triple product while preserving both the sum and the sum of squares. The proof handles zero and repeated eigenvalues. Lean also proves the weighted-sum inequality in (2) for every admissible real spectrum and every nonnegative normalized list of reference weights, including a nonnegative conditioning shift. The identification of that sum with the tilted mean and the sign of the probability change remain open in Lean.
 
 The kernel verifies the strip moments, and the Taylor coefficient signs and comparison factors in Sections 4–5. For Section 6 it proves the cleared simple-fraction identity, and that the sum of survival weights times supplied transform values is the leading interpolation coefficient. It constructs the interpolating polynomial, up to a positive common denominator, at any nonempty list of distinct integer nodes where the denominator is positive.
 

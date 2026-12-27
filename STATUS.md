@@ -7,6 +7,9 @@ The theorem in Section 1 is **not** proved in Lean. Missing are the Gaussian red
 | Guard and opposite-strip separation, N ≥ 39 | PROVED | `Comparison.guard` for magnitudes from 3 through 18, including wraparound |
 | Two strip moments | PROVED | `Comparison.moments` sums the entries of J in the trace products |
 | Trace bound and equality cases | PROVED in part | `Comparison.cap` and `Comparison.saturation` for arbitrary common integer units. A zero or half the trace forces the other three equal. If the other three agree and the constraint is tight, the positive fourth is three times each. |
+| Real trace bound, zero and top equality cases, and the saturation step in Section 5 | PROVED | `Hann.Spectrum.Box.cap`, `Box.faces`, `Sorted.rigid` on the trace-four real domain |
+| Feasible two- and three-weight perturbations of Section 5, including a zero mode and a tied maximum | PROVED | `Hann.Spectrum.pair`, `rotate`, `triple`, `onlyStar`, `gainOrder`. The changed pair or triple need not keep its order relative to untouched entries. |
+| Section 4, inequality (2) for the sum of tilted means and the monotonicity of η | PROVED | `Hann.Spectrum.etaBound`, `etaMono`, `tiltMean`. Applies to arbitrary nonnegative real strip weights of sum one. The probabilistic identification is open. |
 | Tilted polynomial signs and Q in both rows | PROVED | `Comparison.shifts` checks all the indicated Taylor coefficients after clearing positive denominators. The first two leading coefficients are 1. `Comparison.factors` gives both fractions in (4) and their strict bounds. |
 | Strict sign in Section 5 | PROVED in part | `Comparison.dominates` for common-denominator D and opposing term E, assuming the three step bounds and the H-cubed bound on E |
 | §6 simple fractions and algebraic averaging | PROVED | `Hann.Below.unique`, `Hann.Poly.fractions`, `Hann.Poly.averaging` prove the cleared product identity and the reduction from supplied transform values to the leading coefficient for any nonempty list of distinct integer nodes. |
@@ -17,8 +20,22 @@ The theorem in Section 1 is **not** proved in Lean. Missing are the Gaussian red
 | §6 cubic coefficient and four endpoint signs | PROVED | `Hann.Poly.coefficient`, `cutoffs`, `gridReduction` relate the strict comparisons to the X³ coefficient in the polynomial test. |
 | Four strict endpoint comparisons in Section 6 | PROVED | `Hann.lowFail`, `Hann.lowSafe`, `Hann.highFail`, `Hann.highSafe` prove existence and the sign for **every** rational cubic solving the four equations |
 | Smallest safe grid gains | PROVED in part | `Hann.firstGrid`, `Hann.secondGrid` give both directions at every natural tick, conditional on monotone safety and its equivalence to the cubic test at the adjacent endpoints |
-| Gaussian reduction, spectral maximization over real covariances, real roots | NOT covered | No distribution theory, differentiation, tilt, continuity or proof identifying the cubic with the tail |
+| Gaussian reduction, probability maximization over real covariances, real gain cutoffs | NOT covered | No distribution theory, differentiation, change of probability measure, continuity or proof identifying the cubic with the tail |
 | Sensitivity models of Section 8 | NOT covered | The endpoint calculation uses the shared extremal spectrum only |
+
+## Real spectra and perturbations
+
+The unchanged paper gives the analytic argument in Sections 4 and 5. Lean now covers the deterministic mean inequality, the real cap, the feasible changes, the cubic root locations for those changes and the final saturation calculation. The [proof guide](lean/README.md) gives the formulas and examples. The proof uses real numbers constructed as classes of rational Cauchy sequences.
+
+For real a ≤ b ≤ c ≤ m, `Sorted` requires nonnegativity, sum four and 3(a²+b²+c²+m²) ≤ 16. In [Geometry.lean](lean/Geometry.lean), `onlyStar` proves an equivalence for **every** positive tolerance. The absence of both feasible moves of that size is equivalent to a = b = c = 2/3 and m = 2. At slack, `pair` lowers a and raises m by the same amount. For a < c, `triple` leaves b unchanged, raises a and m, lowers c, preserves the first two elementary symmetric functions of the three moved weights and raises their product. The new roots are distinct and positive. The middle one exceeds 2/3 and the smallest is below 1. The polynomial changes by subtracting the product increment at every argument. `gainOrder` compares the product increments for two moves. `spike`, `equalExample` and `singularExample` cover all three branches.
+
+[Tilt.lean](lean/Tilt.lean) expands the weighted inequality using nonnegative squares. For the list of normalized reference weights h, s₂ is the sum of their squares. With 0 ≤ v ≤ ut and u,z ≥ 0, `tiltMean` proves
+
+```
+4v / (1 + (4/3)v s₂) ≤ uz + Σᵢⱼ ut λᵢ hⱼ / (1 + ut λᵢ hⱼ).
+```
+
+Here λ ranges over the four admissible real eigenvalues. The list may contain zeros. `exampleMean` uses the rank-three receiver spectrum and a list with one zero weight. The result does not use a probability space or assume a sign on a derivative.
 
 ## What is computed
 
@@ -38,6 +55,8 @@ For the scaled extremum, `D` uses one squared strip at 3p and three at p. `N` is
 
 The measure-theoretic averaging step, identification of exponential transforms with strip determinants, passage from distinct to repeated nodes by continuity, and spectral optimization over real covariances remain external. The polynomial result by itself gives no unconditional probability bound. Neither general repeated spectra nor a continuous-gain search is formalized.
 
-Run `sh check.sh` with the pinned toolchain. The clean build checks the axiom reports and must reject six changes. These lower either safe tick by one, raise either failing tick by one, increase the example's leading coefficient by one and lower the multiplicity of the node 1 from three to two. No native_decide is used.
+Run `sh check.sh` with the pinned toolchain. The clean build checks the axiom reports and must reject six changes. These lower either safe tick by one, raise either failing tick by one, increase the example's leading coefficient by one and lower the multiplicity of the node 1 from three to two. The version and forbidden-source checks, the 21-module serial build and all 80 printed dependency reports use the Lean 4.19.0 distribution alone. The build compares the reports against [lean/AXIOMS.txt](lean/AXIOMS.txt). All dependencies are drawn from `propext`, `Classical.choice` and `Quot.sound`. No native evaluation supplies a proof.
+
+Author dIHlHIb. The proofs, programs and text were written with heavy use of AI systems. No human expert or journal has reviewed this work.
 
 Copyright 2026 dIHlHIb. Lean and shell code are MIT. This text is CC BY 4.0.
